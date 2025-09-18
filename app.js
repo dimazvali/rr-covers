@@ -20,7 +20,10 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.use('/covers', coversRouter);
+app.use('/cover', coversRouter);
 app.use('/', coversRouter);
+
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
